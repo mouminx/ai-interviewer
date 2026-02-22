@@ -1,0 +1,10 @@
+{
+  "name": "ai-interview-prep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "NODE_ENV=production node server.mjs"
+  }
+}

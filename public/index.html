@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Prep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">AI Interview Prep</div>
+        <div class="meta">
+          <label class="ctrl-label" for="providerSelect">LLM</label>
+          <select id="providerSelect" class="ctrl-select">
+            <option value="ollama" selected>Ollama (local)</option>
+            <option value="openai">OpenAI</option>
+            <option value="fallback">Fallback</option>
+          </select>
+          <label class="ctrl-label" for="modelSelect">Model</label>
+          <select id="modelSelect" class="ctrl-select"></select>
+          <span id="timerBadge" class="pill timer">00:15</span>
+          <button id="endInterviewBtn" class="danger-btn" type="button">End Interview</button>
+          <button id="newInterviewBtn" class="ghost-btn">New Interview</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="chat-pane">
+          <div id="messages" class="messages"></div>
+          <div id="questionCard" class="question-card hidden"></div>
+          <div id="feedback" class="feedback hidden"></div>
+
+          <form id="chatForm" class="composer">
+            <textarea id="messageInput" rows="2" placeholder="Share your approach, ask for a hint, or type done to finish."></textarea>
+            <button type="submit" id="sendBtn">Send</button>
+          </form>
+        </section>
+
+        <aside id="editorPane" class="editor-pane open">
+          <div class="editor-top">
+            <span>Code Editor</span>
+            <button id="toggleEditorBtn" class="ghost-btn" type="button">Hide</button>
+          </div>
+          <div class="lang-row">
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect">
+              <option>Python</option>
+              <option>C#</option>
+            </select>
+          </div>
+          <textarea id="codeInput" class="code-input" spellcheck="false">def solve():
+    pass</textarea>
+          <div class="editor-actions">
+            <span id="codeStatus" class="code-status">Not sent</span>
+            <button id="sendCodeBtn" class="primary-btn" type="button">Send Code</button>
+          </div>
+        </aside>
+      </main>
+
+      <button id="floatingEditorToggle" class="floating-toggle" type="button">Code Editor</button>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
